@@ -1,3 +1,3 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method acme-client certbot init
+rcm-plugin run-static-method "$@" --interface=acme-client

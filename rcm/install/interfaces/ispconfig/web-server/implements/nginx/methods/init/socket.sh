@@ -1,4 +1,3 @@
 #!/bin/bash
 
-# Execute Parent
-include rcm plugin run-parent-method web-server nginx init
+rcm-plugin run-static-method "$@" --interface=web-server

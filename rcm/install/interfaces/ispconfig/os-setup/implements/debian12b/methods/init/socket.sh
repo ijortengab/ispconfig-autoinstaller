@@ -1,6 +1,8 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method ispconfig/os-setup debian12 init
+rcm-plugin extends --plugin-parent-name=debian12 "$@"
+
+rcm-plugin run-parent-method "$@"
 
 # Dependency.
 require command apt-install

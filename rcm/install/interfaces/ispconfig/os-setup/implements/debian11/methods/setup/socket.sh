@@ -1,3 +1,5 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method ispconfig/os-setup debian setup
+rcm-plugin extends --plugin-parent-name=debian "$@"
+
+rcm-plugin run-parent-method "$@"

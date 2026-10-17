@@ -3,7 +3,9 @@
 # Dependency.
 [ -n "$RCM_PHP_VERSION" ] || { red "Unable to proceed, variable \$RCM_PHP_VERSION is empty."; x; }
 
-include rcm plugin run-parent-method ispconfig/os-setup debian11 init
+rcm-plugin extends --plugin-parent-name=debian11 "$@"
+
+rcm-plugin run-parent-method "$@"
 
 # Dependency.
 require command apt-install

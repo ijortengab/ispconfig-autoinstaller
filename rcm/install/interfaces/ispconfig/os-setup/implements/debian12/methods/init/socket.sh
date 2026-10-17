@@ -3,8 +3,11 @@
 # Dependency.
 require command apt-install
 
-include rcm plugin run-static-method os-setup debian12 init
-include rcm plugin run-parent-method ispconfig/os-setup debian init
+rcm-plugin run-static-method "$@" --interface=os-setup
+
+rcm-plugin extends --plugin-parent-name=debian "$@"
+
+rcm-plugin run-parent-method "$@"
 
 # Section first.
 application=()

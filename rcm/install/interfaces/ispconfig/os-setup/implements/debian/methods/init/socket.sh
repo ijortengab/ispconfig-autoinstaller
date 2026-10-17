@@ -1,3 +1,5 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method ispconfig/os-setup base init
+rcm-plugin extends --plugin-parent-name=base "$@"
+
+rcm-plugin run-parent-method "$@"

@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# Execute Parent
-include rcm plugin run-parent-method mail-filtering amavis init
+rcm-plugin run-static-method "$@" --interface=mail-filtering
 
 INDENT+="$RCM_INDENT" \
 rcm spamassassin init \

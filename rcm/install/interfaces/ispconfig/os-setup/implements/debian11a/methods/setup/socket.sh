@@ -1,6 +1,8 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method ispconfig/os-setup debian11 setup
+rcm-plugin extends --plugin-parent-name=debian11 "$@"
+
+rcm-plugin run-parent-method "$@"
 
 # Source: ISPConfigDebianOS::runPerfectSetup()
 chapter Mengecek existing ISPConfig.
@@ -18,13 +20,13 @@ fi
 ____
 
 if [ -n "$do_install" ];then
-
+    
     # use-trait utamanya digunakan untuk me-load function-function yang
     # digunakan bersama-sama.
-    include rcm plugin use-trait ispconfig/os-setup base setup-downloading-trait
+    rcm-plugin use-trait --interface=ispconfig/os-setup --plugin-name=base --method=setup-downloading
 
-    include rcm plugin use-trait ispconfig/os-setup base setup-trait
+    rcm-plugin use-trait --interface=ispconfig/os-setup --plugin-name=base --method=setup
 
 fi
 
-include rcm plugin use-trait ispconfig/os-setup base setup-finishing-trait
+rcm-plugin use-trait --interface=ispconfig/os-setup --plugin-name=base --method=setup-finishing

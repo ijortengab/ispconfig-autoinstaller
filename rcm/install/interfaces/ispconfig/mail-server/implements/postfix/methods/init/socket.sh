@@ -1,3 +1,3 @@
 #!/bin/bash
 
-include rcm plugin run-parent-method mail-server postfix init
+rcm-plugin run-static-method "$@" --interface=mail-server
