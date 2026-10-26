@@ -67,8 +67,7 @@ ____
 require command mysql
 require command pwgen
 require command php
-require vendor/ijortengab/rcm/functions/classes/rcm-file.sh
-
+use ijortengab/rcm rcm-file
 # Functions.
 getRemoteUserIdIspconfigByRemoteUsername() {
     # Get the remote_userid from table remote_user in ispconfig database.
@@ -210,7 +209,7 @@ fi
 chapter Populate variable.
 __ Mencari informasi database dari config.
 path="${prefix}/interface/lib/config.inc.php"
-rcm-file "$path" terminateIfNotExists
+rcm-file terminateIfNotExists "$path"
 code path=$
 db_name=$(php -r "include '$path';echo DB_DATABASE;")
 code db_name=$
