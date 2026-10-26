@@ -32,8 +32,8 @@ verifyKey() {
 chapter Variable dump.
 tls_certificate="$RCM_TLS_CERTIFICATE"
 tls_certificate_key="$RCM_TLS_CERTIFICATE_KEY"
-rcm-file "$tls_certificate" terminateIfNotExists
-rcm-file "$tls_certificate_key" terminateIfNotExists
+rcm-file terminateIfNotExists "$tls_certificate"
+rcm-file terminateIfNotExists "$tls_certificate_key"
 
 smtpd_tls_cert_file=$(postconf -n smtpd_tls_cert_file | grep -o -P '^smtpd_tls_cert_file\s+=\s+\K([^;]+)')
 smtpd_tls_key_file=$(postconf -n smtpd_tls_key_file | grep -o -P '^smtpd_tls_key_file\s+=\s+\K([^;]+)')

@@ -2,6 +2,8 @@
 
 [ -f "$0" ] || { echo "Cannot run as dot command." >&2; kill -INT $$; }
 
+use ijortengab/bash in-array
+
 # Usage Functions.
 usage() {
     cat << EOF
@@ -136,34 +138,34 @@ helper-mode-available() {
         wrap=1
     fi
     a=init b='Install ISPConfig + LEMP Stack Setup.' c='LEMP Stack (Linux, Nginx, MySQL, PHP).'
-    if ArraySearch $a mode_available[@] ]];then color=green; else color=red; fi
+    if in-array $a mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -n "$wrap" ] && lines+=("-->$c")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, '               '; _, "$b" ; _.; }
     [ -z "$wrap" ] && { ___; _, '                         '; _, "$c"; _.; }
 
     a=mail-domain b='Add Mail Domain (Mailbox).'
-    if ArraySearch mail-domain mode_available[@] ]];then color=green; else color=red; fi
+    if in-array mail-domain mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, '        '; _, "$b" ; _.; }
 
     a=website-ispconfig b='Add Interface of ISPConfig.'
-    if ArraySearch website-ispconfig mode_available[@] ]];then color=green; else color=red; fi
+    if in-array website-ispconfig mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, '  '; _, "$b" ; _.; }
 
     a=website-roundcube b='Add Interface of Roundcube (Webmail Client).'
-    if ArraySearch website-roundcube mode_available[@] ]];then color=green; else color=red; fi
+    if in-array website-roundcube mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, '  '; _, "$b" ; _.; }
 
     a=website-phpmyadmin b='Add Interface of PHPMyAdmin (Database Client).'
-    if ArraySearch website-phpmyadmin mode_available[@] ]];then color=green; else color=red; fi
+    if in-array website-phpmyadmin mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, ' '; _, "$b" ; _.; }
 
     a=bundle b='All in one by Domain Name (Mailbox + Website).'
-    if ArraySearch bundle mode_available[@] ]];then color=green; else color=red; fi
+    if in-array bundle mode_available[@] ]];then color=green; else color=red; fi
     [ -n "$wrap" ] && lines+=("Mode <${color}>$a</${color}>. -->$b")
     [ -z "$wrap" ] && { ___; _, 'Mode '; $color $a; _, '.'; _, '             '; _, "$b" ; _.; }
 

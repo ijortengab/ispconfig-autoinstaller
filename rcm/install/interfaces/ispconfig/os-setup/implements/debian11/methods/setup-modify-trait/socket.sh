@@ -6,8 +6,7 @@
 
 modify-file-debian11() {
     local file=/tmp/ispconfig3_install/install/dist/conf/debian110.conf.php
-    isFileExists "$file"
-    [ -n "$notfound" ] && fileMustExists "$file"
+    rcm-file terminateIfNotExists "$file"
     if [[ ! "$php_version" == 7.4 ]];then
         sed -i \
             -e 's,"7\.4","'$php_version'",g' \

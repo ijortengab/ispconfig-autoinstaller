@@ -10,23 +10,23 @@ chapter Get ISPConfig
 code cd /tmp
 cd /tmp
 filename="ISPConfig-${ispconfig_version}.tar.gz"
-rcm-file "$filename" isExists
+rcm-file isExists "$filename"
 if [ -n "$notfound" ];then
     __ Downloading ISPConfig
     wget https://www.ispconfig.org/downloads/ISPConfig-$ispconfig_version.tar.gz
-    rcm-file "$filename" mustExists
+    rcm-file mustExists "$filename"
 else
     __ Use downloaded ISPConfig.
 fi
-rcm-file "$filename" terminateIfNotExists
+rcm-file terminateIfNotExists "$filename"
 path=/tmp/ispconfig3_install/install/install.php
 code path=$
-rcm-file "$path" isExists
+rcm-file isExists "$path"
 if [ -n "$notfound" ];then
     __ Extracting downloaded ISPConfig
     tar xfz ISPConfig-$ispconfig_version.tar.gz
-    rcm-file "$path" mustExists
+    rcm-file mustExists "$path"
 fi
-rcm-file "$path" terminateIfNotExists
+rcm-file terminateIfNotExists "$path"
 cd - >/dev/null
 ____

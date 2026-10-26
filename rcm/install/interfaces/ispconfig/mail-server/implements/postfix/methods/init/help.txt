@@ -21,7 +21,7 @@ Options:
         Conditional: Bypass if --public-domain is not added.
 
 Additional Options:
-   rcm(-p plugin prompt acme-client [--acme-client] obtain)
+   rcm(plugin prompt acme-client [--acme-client] obtain)
 
 Global Options:
    --version

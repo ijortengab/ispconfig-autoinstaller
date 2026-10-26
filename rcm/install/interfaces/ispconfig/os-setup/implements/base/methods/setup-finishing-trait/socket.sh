@@ -5,6 +5,9 @@
 [ -n "$RCM_WEB_SERVER" ] || { red "Unable to proceed, variable \$RCM_WEB_SERVER is empty."; x; }
 
 require rcm nginx reload
+use ijortengab/rcm rcm-dir
+use ijortengab/rcm rcm-file
+use ijortengab/rcm rcm-plugin
 
 # Define variables and constants.
 php_version="$RCM_PHP_VERSION"
@@ -90,7 +93,7 @@ ____
 
 chapter Menghapus port 8080 buatan ISPConfig
 path=/etc/nginx/sites-enabled/000-ispconfig.vhost
-rcm-file "$path" isExists
+rcm-file isExists "$path"
 if [ -L "$path" ];then
     __ Menghapus symlink "$path"
     code rm "$path"
@@ -101,7 +104,7 @@ ____
 
 chapter Menghapus virtual host acme challange buatan ISPConfig
 path=/etc/nginx/sites-enabled/999-acme.vhost
-rcm-file "$path" isExists
+rcm-file isExists "$path"
 if [ -L "$path" ];then
     __ Menghapus symlink "$path"
     code rm "$path"
@@ -117,11 +120,11 @@ if [ -n "$rcm_nginx_reload" ];then
 fi
 
 chapter Copy ISPConfig PHP scripts.
-rcm-dir "${prefix}/remoting_client" isExists
+rcm-dir isExists "${prefix}/remoting_client"
 if [ -n "$notfound" ];then
     code cp -r /tmp/ispconfig3_install/remoting_client -T "${prefix}/remoting_client"
     cp -r /tmp/ispconfig3_install/remoting_client -T "${prefix}/remoting_client"
-    rcm-dir "${prefix}/remoting_client" mustExists
+    rcm-dir mustExists "${prefix}/remoting_client"
 fi
-rcm-dir "${prefix}/remoting_client" terminateIfNotExists
+rcm-dir terminateIfNotExists "${prefix}/remoting_client"
 ____

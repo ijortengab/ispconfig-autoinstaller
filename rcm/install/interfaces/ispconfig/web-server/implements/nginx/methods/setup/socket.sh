@@ -2,8 +2,8 @@
 
 # Dependency.
 require command systemctl
-require command link-symbolic
 require rcm nginx reload
+use ijortengab/rcm link-symbolic
 
 # Define variables and constants.
 rcm_nginx_reload=

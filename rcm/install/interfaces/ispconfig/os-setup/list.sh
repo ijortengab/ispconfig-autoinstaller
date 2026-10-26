@@ -3,7 +3,7 @@
 # Kembalikan INDENT ke semula.
 INDENT="$OLD_INDENT"
 
-require vendor/ijortengab/rcm/functions/classes/rcm-paragraph.sh
+use ijortengab/rcm rcm-paragraph
 
 green2() {
     local word=$1

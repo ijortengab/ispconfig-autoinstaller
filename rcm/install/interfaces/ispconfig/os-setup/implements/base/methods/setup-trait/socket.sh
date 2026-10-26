@@ -5,6 +5,8 @@
 [ -n "$RCM_PHP_VERSION" ] || { red "Unable to proceed, variable \$RCM_PHP_VERSION is empty."; x; }
 require rcm mariadb add project
 
+use ijortengab/ispconfig-autoinstaller parse-ini-file
+
 # Define variables and constants.
 public_domain="$RCM_PUBLIC_DOMAIN"
 php_version="$RCM_PHP_VERSION"
@@ -116,16 +118,16 @@ chapter Merakit INI file autoinstaller.
 source=/tmp/ispconfig3_install/docs/autoinstall_samples/autoinstall.ini.sample
 target=/tmp/ispconfig3_install/install/autoinstall.ini
 code target=$
-rcm-file "$target" isExists
+rcm-file isExists "$target"
 if [ -n "$notfound" ];then
-    rcm-file "$source" terminateIfNotExists
+    rcm-file terminateIfNotExists "$source"
     cp "$source" "$target"
-    rcm-file "$target" mustExists
+    rcm-file mustExists "$target"
     sed -i -E \
         -e ':a;N;$!ba;s|\[expert\]|[expert]\nconfigure_webserver=n|g' \
         "$target"
 fi
-rcm-file "$target" terminateIfNotExists
+rcm-file terminateIfNotExists "$target"
 ____
 
 db_user=`parse-ini-file get "$target" expert mysql_ispconfig_user`
