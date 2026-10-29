@@ -1,3 +1,2 @@
-setup-smtpd-trait
+setup-smtpd
 setup
-init
