@@ -1,9 +1,5 @@
 #!/bin/bash
 
-
-# @todo, hapus ini.
-
-
 modify-file-debian11() {
     local file=/tmp/ispconfig3_install/install/dist/conf/debian110.conf.php
     rcm-file terminateIfNotExists "$file"
