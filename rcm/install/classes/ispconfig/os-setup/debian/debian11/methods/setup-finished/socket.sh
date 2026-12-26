@@ -1,8 +1,8 @@
 #!/bin/bash
 
-rcm-plugin extends --plugin-parent-name=debian "$@"
+use ijortengab/rcm rcm-object
 
-rcm-plugin run-parent-method "$@"
+rcm-object run-parent-method "$@"
 
 require command systemctl
 require command netstat
