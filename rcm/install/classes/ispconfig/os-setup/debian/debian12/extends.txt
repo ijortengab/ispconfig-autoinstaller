@@ -1,1 +1,1 @@
-os-setup/debian/debian12
+ispconfig/os-setup/debian/debian11
