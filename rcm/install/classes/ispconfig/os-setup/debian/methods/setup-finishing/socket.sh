@@ -2,16 +2,16 @@
 
 # Dependency.
 [ -n "$RCM_PHP_VERSION" ] || { red "Unable to proceed, variable \$RCM_PHP_VERSION is empty."; x; }
-[ -n "$RCM_WEB_SERVER" ] || { red "Unable to proceed, variable \$RCM_WEB_SERVER is empty."; x; }
+[ -n "$RCM_WEB_SERVER_OBJECT" ] || { red "Unable to proceed, variable \$RCM_WEB_SERVER_OBJECT is empty."; x; }
 
 require rcm nginx reload
 use ijortengab/rcm rcm-dir
 use ijortengab/rcm rcm-file
-use ijortengab/rcm rcm-plugin
+use ijortengab/rcm rcm-object as object
 
 # Define variables and constants.
 php_version="$RCM_PHP_VERSION"
-web_server="$RCM_WEB_SERVER"
+web_server="$RCM_WEB_SERVER_OBJECT"
 php_fpm_user=ispconfig
 pool_name=ispconfig
 ISPCONFIG_FQDN_LOCALHOST=${ISPCONFIG_FQDN_LOCALHOST:=ispconfig.localhost}
@@ -37,9 +37,7 @@ RCM_WEB_SERVER_URL="$url"
 RCM_WEB_SERVER_ROOT="$root"
 RCM_WEB_SERVER_PHP_FPM_SOCKET="$socket_filename"
 
-rcm-plugin set --interface=ispconfig/web-server --plugin-name="$web_server"
-
-rcm-plugin run-method --interface=ispconfig/web-server --method=add-vhost
+object "$web_server" :: add-vhost
 
 chapter Mengecek address host local '`'$ISPCONFIG_FQDN_LOCALHOST'`'.
 notfound=

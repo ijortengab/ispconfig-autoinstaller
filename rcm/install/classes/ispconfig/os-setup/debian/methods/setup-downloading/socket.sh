@@ -13,7 +13,9 @@ filename="ISPConfig-${ispconfig_version}.tar.gz"
 rcm-file isExists "$filename"
 if [ -n "$notfound" ];then
     __ Downloading ISPConfig
-    wget https://www.ispconfig.org/downloads/ISPConfig-$ispconfig_version.tar.gz
+    code wget https://www.ispconfig.org/downloads/ISPConfig-$ispconfig_version.tar.gz
+    url="https://www.ispconfig.org/downloads/ISPConfig-${ispconfig_version}.tar.gz"
+    wget -T 3 -t 1 "$url" || wget -4 "$url"
     rcm-file mustExists "$filename"
 else
     __ Use downloaded ISPConfig.

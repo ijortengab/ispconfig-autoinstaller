@@ -5,6 +5,7 @@
 
 use ijortengab/rcm rcm-object
 use ijortengab/bash array-remove
+use ijortengab/bash array-diff
 
 rcm-object run-parent-method "$@"
 
@@ -25,4 +26,13 @@ if [ "$section" == first ];then
     RCM_PACKAGES+=('getmail6')
     RCM_PACKAGES+=('rsyslog')
     # code RCM_PACKAGES=@
+fi
+
+if [ "$section" == base ];then
+    RCM_PACKAGES_REMOVED=()
+    RCM_PACKAGES_REMOVED+=('php-memcache') # Diambil alih oleh: `rcm php init`.
+    RCM_PACKAGES_REMOVED+=('php-imagick') # Diambil alih oleh: `rcm php init`.
+    RCM_PACKAGES_REMOVED+=('php-apcu') # Diambil alih oleh: `rcm php init`.
+    array-diff RCM_PACKAGES[@] RCM_PACKAGES_REMOVED[@]
+    RCM_PACKAGES=("${_return_array[@]}"); unset _return_array
 fi
