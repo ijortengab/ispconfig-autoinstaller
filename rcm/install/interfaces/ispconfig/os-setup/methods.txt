@@ -1,8 +1,4 @@
 define
-init
 post-setup
 setup
-setup-downloading-trait
-setup-finishing-trait
-setup-modify-trait
-setup-trait
+validate
