@@ -1,3 +1,5 @@
 #!/bin/bash
 
-rcm-plugin run-static-method "$@" --interface=mail-server
+use ijortengab/rcm rcm-object
+
+rcm-object run-parent-method "$@"
