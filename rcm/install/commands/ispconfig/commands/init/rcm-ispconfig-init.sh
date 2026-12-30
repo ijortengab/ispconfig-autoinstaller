@@ -16,19 +16,19 @@ Options:
         Value available from command: hostname(-f), or other.
    --web-server=HTTP
         Select web server to build up virtual host.
-        Values available from command: rcm(plugin list ispconfig/web-server).
+        Values available from command: rcm(plugin list plugin ispconfig/web-server).
    --dbms=DB
         Select database management system to store the data.
-        Values available from command: rcm(plugin list ispconfig/dbms).
+        Values available from command: rcm(plugin list plugin ispconfig/dbms).
    --mail-server=SMTP
-        Select the mail transfer agent. Values available from command: rcm(plugin list ispconfig/mail-server).
+        Select the mail transfer agent. Values available from command: rcm(plugin list plugin ispconfig/mail-server).
    --mailbox-handler=[IMAP]
-        Select the mail delivery agent. Values available from command: rcm(plugin list mailbox-handler).
+        Select the mail delivery agent. Values available from command: rcm(plugin list plugin ispconfig/mailbox-handler).
    --mail-filtering=SPAM
-        Select the mail filtering daemon. Values available from command: rcm(plugin list ispconfig/mail-filtering).
+        Select the mail filtering daemon. Values available from command: rcm(plugin list plugin ispconfig/mail-filtering).
         Conditional: Bypass if --mailbox-handler has no value.
    --os-setup=OS
-        Select the variation OS setup. Values available from command: rcm(plugin list ispconfig/os-setup).
+        Select the variation OS setup. Values available from command: rcm(plugin list plugin ispconfig/os-setup).
    --timezone=[ZONE]
         Set the timezone of this machine. Available values: Asia/Gaza, Asia/Ujung_Pandang, Asia/Jakarta, Asia/Makassar, Asia/Pontianak, Asia/Jayapura, or other.
 
@@ -39,13 +39,12 @@ Other Options (For expert only):
         Execute upgrade system. Default to --without-upgrade-system.
 
 Additional Options:
-   rcm(-p plugin prompt ispconfig/os-setup [--os-setup] init)
-   rcm(-p plugin prompt ispconfig/acme-client [--acme-client] init)
-   rcm(-p plugin prompt ispconfig/web-server [--web-server] init)
-   rcm(-p plugin prompt ispconfig/dbms [--dbms] init)
-   rcm(-p plugin prompt ispconfig/mail-server [--mail-server] init)
-   rcm(-p plugin prompt mailbox-handler [--mailbox-handler] init)
-   rcm(-p plugin prompt ispconfig/mail-filtering [--mail-filtering] init)
+   rcm(plugin prompt ispconfig/os-setup [--os-setup] init)
+   rcm(plugin prompt ispconfig/web-server [--web-server] init)
+   rcm(plugin prompt ispconfig/dbms [--dbms] init)
+   rcm(plugin prompt ispconfig/mail-server [--mail-server] init)
+   rcm(plugin prompt ispconfig/mailbox-handler [--mailbox-handler] init)
+   rcm(plugin prompt ispconfig/mail-filtering [--mail-filtering] init)
 
 Global Options.
    --version
@@ -110,21 +109,10 @@ title rcm ispconfig init
 ____
 
 # Dependency.
-require vendor/ijortengab/rcm/functions/base/array.sh
-require vendor/ijortengab/rcm/functions/classes/rcm-yaml.sh
-require vendor/ijortengab/rcm/functions/classes/rcm-file.sh
-require vendor/ijortengab/rcm/functions/classes/rcm-dir.sh
-require vendor/ijortengab/rcm/functions/utility/find-string.sh
-require vendor/ijortengab/rcm/functions/utility/sleep-extended.sh
-require vendor/ijortengab/rcm/functions/utility/apt-install.sh
-require vendor/ijortengab/rcm/functions/utility/backup-file.sh
-require vendor/ijortengab/rcm/functions/utility/backup-dir.sh
-require vendor/ijortengab/rcm/functions/utility/link-symbolic.sh
-require vendor/ijortengab/bash/functions/array-diff.sh
-require vendor/ijortengab/bash/functions/array-intersect.sh
-require vendor/ijortengab/bash/functions/array-search.sh
-require vendor/ijortengab/bash/functions/array-remove.sh
-require vendor/ijortengab/ispconfig-autoinstaller/functions/parse-ini-file.sh
+use ijortengab/rcm rcm-plugin as plugin
+use ijortengab/rcm rcm-object as object
+use ijortengab/rcm rcm-file
+use ijortengab/rcm sleep-extended
 
 if [ -z "$fqdn" ];then
     error "Argument --fqdn is required."; x
@@ -169,34 +157,42 @@ fi
 
 RCM_DO_UPDATE_SYSTEM="$update_system"
 RCM_DO_UPGRADE_SYSTEM="$upgrade_system"
-____
+
+plugin os-setup     = ispconfig/os-setup / "$os_setup"
+
+plugin dbms         = ispconfig/dbms / "$dbms"
+
+plugin web-server   = ispconfig/web-server / "$web_server"
+
+plugin mail-server  = ispconfig/mail-server / "$mail_server"
+
+code RCM_OBJECT_YAML=+
 
 # @todo, how about ntp
 
 RCM_OS_TIMEZONE="$timezone"
 
-include rcm plugin run-method ispconfig/os-setup $os_setup define
+object os-setup :: validate / "$fqdn"
 
-include rcm plugin run-method ispconfig/os-setup $os_setup init
+object os-setup :: define
 
-# Dibutuhkan oleh rcm ispconfig init.
-application=
-application+=' net-tools'
-application+=' pwgen'
-apt-install $application
+object os-setup :: init
 
-include rcm plugin run-method ispconfig/web-server $web_server init
+object web-server :: init
 
-include rcm plugin run-method ispconfig/dbms $dbms init
+object dbms :: init
 
-include rcm plugin run-method ispconfig/mail-server $mail_server init
+object mail-server :: init
 
 if [ -n "$mailbox_handler" ];then
 
-    include rcm plugin run-method mailbox-handler $mailbox_handler init
+    plugin mailbox-handler  = ispconfig/mailbox-handler / "$mailbox_handler"
 
-    include rcm plugin run-method ispconfig/mail-filtering $mail_filtering init
+    plugin mail-filtering   = ispconfig/mail-filtering / "$mail_filtering"
 
+    object mailbox-handler :: init
+
+    object mail-filtering :: init
 fi
 
 chapter Take a break.
@@ -204,23 +200,25 @@ _ Begin to Setup; _.
 sleep-extended 3 30
 ____
 
-include rcm plugin run-method ispconfig/mail-server $mail_server setup
+object mail-server :: setup
 
 if [ -n "$mailbox_handler" ];then
 
-    include rcm plugin run-method ispconfig/mail-filtering $mail_filtering setup
+    object mailbox-handler :: setup
+
+    object mail-filtering :: setup
 
 fi
 
-include rcm plugin run-method ispconfig/dbms $dbms setup
+object mail-filtering :: setup
 
-include rcm plugin run-method ispconfig/web-server $web_server setup
+object dbms :: setup
 
-RCM_WEB_SERVER="$web_server"
+object web-server :: setup
 
-include rcm plugin run-method ispconfig/os-setup $os_setup setup
+RCM_WEB_SERVER_OBJECT=web-server
 
-include rcm plugin run-method ispconfig/os-setup $os_setup post-setup
+object os-setup :: setup
 
 chapter Take a break.
 _ Everything is OK, "let's" dump variables.; _.
@@ -238,7 +236,7 @@ databaseCredentialIspconfig() {
 websiteCredentialIspconfig() {
     local ISPCONFIG_WEB_USER_PASSWORD
     path=/usr/local/share/ispconfig/credential/website
-    [ -f "$path" ] || fileMustExists "$path"
+    rcm-file terminateIfNotExists "$path"
     . "$path"
     ispconfig_web_user_password=$ISPCONFIG_WEB_USER_PASSWORD
 }
