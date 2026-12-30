@@ -1,0 +1,1 @@
+ispconfig/os-setup/ubuntu/ubuntu2204

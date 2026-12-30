@@ -1,0 +1,4 @@
+#!/bin/bash
+
+RCM_PHP_VERSION=
+RCM_ISPCONFIG_VERSION=
