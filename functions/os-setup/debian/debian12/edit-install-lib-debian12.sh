@@ -1,9 +1,14 @@
 #!/bin/bash
 
+use ijortengab/rcm rcm-file
+
 edit-install-lib-debian12() {
-    file=/tmp/ispconfig3_install/install/lib/install.lib.php
-    string="elseif(substr(trim(file_get_contents('/etc/debian_version')),0,2) == '12')"
-    edit=1
+    local file=/tmp/ispconfig3_install/install/lib/install.lib.php
+    local string="elseif(substr(trim(file_get_contents('/etc/debian_version')),0,2) == '12')"
+    local edit=1
+    local number_1 number_1plus number_1plus2 part1 part2 additional
+
+    rcm-file terminateIfNotExists "$file"
     if grep -q -F "$string" "$file";then
         __ File sudah diedit agar terdapat informasi Debian 12: $(basename "$file").
         edit=
@@ -32,6 +37,7 @@ EOF
             __; green File berhasil diedit agar terdapat informasi Debian 12: $(basename "$file").; _.
         else
             __; red File gagal diedit: $(basename "$file"); _.
+            x
         fi
     fi
 }

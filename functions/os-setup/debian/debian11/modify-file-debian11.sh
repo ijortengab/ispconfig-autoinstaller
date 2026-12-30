@@ -1,7 +1,17 @@
 #!/bin/bash
 
+use ijortengab/rcm rcm-file
+
 modify-file-debian11() {
+    local php_version="$1"
     local file=/tmp/ispconfig3_install/install/dist/conf/debian110.conf.php
+    local string
+    local number_1 number_1plus number_1plus2 part1 part2 additional
+
+    if [ -z "$php_version" ];then
+        code modify-file-debian11 '<php_version>';
+        error Argument '`'"<php_version>"'`' is required.; x
+    fi
     rcm-file terminateIfNotExists "$file"
     if [[ ! "$php_version" == 7.4 ]];then
         sed -i \
